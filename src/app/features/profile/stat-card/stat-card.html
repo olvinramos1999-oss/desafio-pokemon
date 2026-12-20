@@ -1,0 +1,28 @@
+<article class="stat-card">
+  <div class="stat-card__identity">
+    <img class="stat-card__image" [src]="pokemon().image" alt=""
+         width="120" height="120" loading="lazy" />
+
+    <h3 class="stat-card__name">
+      {{ pokemon().name | titlecase }}
+    </h3>
+
+    <p class="stat-card__types">{{ pokemon().types.join('/') }}</p>
+  </div>
+
+  <dl class="stat-card__stats">
+    @for (row of statRows; track row.key) {
+      <div class="stat-card__row">
+        <dt class="stat-card__stat-label">{{ row.label }}</dt>
+        <dd class="stat-card__stat-value">
+          <progress class="stat-bar"
+                    [value]="pokemon().stats[row.key]"
+                    [max]="maxStat"
+                    [attr.aria-label]="row.label">
+            {{ pokemon().stats[row.key] }}
+          </progress>
+        </dd>
+      </div>
+    }
+  </dl>
+</article>

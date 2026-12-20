@@ -6,6 +6,7 @@ import { PokemonService } from '../../../core/services/pokemon';
 import { ProfileStore } from '../../../core/services/profile.store';
 import { PokemonCard } from '../pokemon-card/pokemon-card';
 import { Router } from '@angular/router';
+import { LoadingService } from '../../../core/services/loading.service';
 
 @Component({
   selector: 'app-team-selection',
@@ -17,6 +18,7 @@ export class TeamSelection implements OnInit {
   private pokemonService = inject(PokemonService);
   private store = inject(ProfileStore);
   private router = inject(Router)
+  private loading = inject(LoadingService)
 
   readonly maxTeam = 3;
 
@@ -31,8 +33,12 @@ export class TeamSelection implements OnInit {
       next: pokemons => {
         this.pokemons.set(pokemons);
         this.status.set('ready');
+         this.loading.hide();
       },
-      error: () => this.status.set('error')
+      error: () => {
+        this.status.set('error')
+        this.loading.hide();
+      }
     });
   }
 
@@ -61,8 +67,9 @@ export class TeamSelection implements OnInit {
 
   save() {
     if (!this.isFull()) return;
-    this.store.team.set(this.selected());
+    this.store.setTeam(this.selected());
     this.saved.set(true);
-    this.router.navigate(['/profile/team']);
+    this.loading.show('Cargando perfil...');
+     this.router.navigate(['/profile/team/summary']);
   }
 }

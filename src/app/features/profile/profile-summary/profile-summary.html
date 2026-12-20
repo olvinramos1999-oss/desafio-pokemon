@@ -1,16 +1,15 @@
-
 <app-card>
   <h2 class="profile-summary__name">{{ store.profile()?.name }}</h2>
 
   <div class="profile-summary__avatar">
     @if (store.photoUrl(); as url) {
-      <img class="profile-summary__photo" [src]="url" alt="Foto de perfil" />
+    <img class="profile-summary__photo" [src]="url" alt="Foto de perfil" />
     } @else {
-      <svg class="profile-summary__person" viewBox="0 0 24 24" fill="none"
-           stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M5 20a7 7 0 0 1 14 0" />
-      </svg>
+    <svg class="profile-summary__person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
     }
   </div>
 
@@ -21,7 +20,10 @@
     <dt class="profile-summary__term">Edad:</dt>
     <dd class="profile-summary__value">{{ store.age() }} años</dd>
 
+    @if (store.isAdult()) {
     <dt class="profile-summary__term">DUI:</dt>
     <dd class="profile-summary__value">{{ store.profile()?.document }}</dd>
+    }
   </dl>
+
 </app-card>

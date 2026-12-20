@@ -1,27 +1,46 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { ProfileData } from '../../features/profile/modules/profile.module';
+import { ProfileData } from '../models/profile.module';
+import { calculateAge, ADULT_AGE } from '../utils/age';
 
 @Injectable({ providedIn: 'root' })
 export class ProfileStore {
-  readonly profile = signal<ProfileData | null>(null);
-  readonly photoUrl = signal<string | null>(null);
-  readonly team = signal<number[]>([]);
+  private readonly _profile = signal<ProfileData | null>(null);
+  private readonly _photoUrl = signal<string | null>(null);
+  private readonly _team = signal<number[]>([]);
+  private readonly _photoName = signal('');
+  readonly photoName = this._photoName.asReadonly();
 
-  readonly age = computed(() => {
-    const birthday = this.profile()?.birthday;
-    if (!birthday) return null;
+  readonly profile = this._profile.asReadonly();
+  readonly photoUrl = this._photoUrl.asReadonly();
+  readonly team = this._team.asReadonly();
 
-    const [y, m, d] = birthday.split('-').map(Number);
-    const today = new Date();
-    let age = today.getFullYear() - y;
-    const hadBirthday =
-      today.getMonth() + 1 > m || (today.getMonth() + 1 === m && today.getDate() >= d);
-    return hadBirthday ? age : age - 1;
-  });
+  readonly hasProfile = computed(() => this._profile() !== null);
+  readonly hasTeam = computed(() => this._team().length === 3);
 
- setPhoto(file: File | null) {
-    const old = this.photoUrl();
+
+  readonly age = computed(() => calculateAge(this._profile()?.birthday));
+  readonly isAdult = computed(() => (this.age() ?? 0) >= ADULT_AGE);
+
+  setProfile(data: ProfileData) {
+    this._profile.set(data);
+  }
+
+
+  setPhoto(file: File | null) {
+    const old = this._photoUrl();
     if (old) URL.revokeObjectURL(old);
-    this.photoUrl.set(file ? URL.createObjectURL(file) : null);
+    this._photoUrl.set(file ? URL.createObjectURL(file) : null);
+    this._photoName.set(file?.name ?? '');
+  }
+
+  setTeam(ids: number[]) {
+    this._team.set([...ids]);
+  }
+
+
+  reset() {
+    this.setPhoto(null);
+    this._profile.set(null);
+    this._team.set([]);
   }
 }

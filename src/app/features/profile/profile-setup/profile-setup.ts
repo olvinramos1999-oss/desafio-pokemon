@@ -3,9 +3,9 @@ import { Router } from '@angular/router';
 import { ProfileForm } from '../profile-form/profile-form';
 import { ProfileImage } from '../profile-image/profile-image';
 import { ProfileStore } from '../../../core/services/profile.store';
-import { ProfileData } from '../modules/profile.module';
+import { ProfileData } from '../../../core/models/profile.module';
 import { PageHeader } from '../../../shared/page-header/page-header';
-import { Card } from '../../../shared/card/card';
+import { LoadingService } from '../../../core/services/loading.service';
 
 @Component({
   imports: [ProfileForm, ProfileImage, PageHeader],
@@ -16,12 +16,15 @@ import { Card } from '../../../shared/card/card';
 export class ProfileSetup {
   private store = inject(ProfileStore);
   private router = inject(Router);
+  private loading = inject(LoadingService)
 
   image = signal<File | null>(null);
 
   onSubmit(data: ProfileData) {
-    this.store.profile.set(data);
-    this.store.setPhoto(this.image());
+    this.store.setProfile(data);
+    this.loading.show('Cargando...');
     this.router.navigate(['/profile/team']);
-}
+  }
+
+
 }
