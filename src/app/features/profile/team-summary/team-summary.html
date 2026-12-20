@@ -1,0 +1,42 @@
+<main class="team-summary container">
+    <div class="team-summary__header">
+        <app-page-header title="¡Hola {{ store.profile()?.name }}!" backLink="/profile/team" />
+    <a class="team-summary__edit-profile"  routerLink="/profile">Editar perfil</a>
+    </div>
+
+    <div class="team-summary__content">
+        <app-profile-summary />
+
+        <section class="team-summary__team" aria-labelledby="team-summary-title">
+            <div class="team_summary_team_header">
+                <h2 id="team-summary-title" class="team-summary__title">Mis Pokémon</h2>
+                <a class="team_summary__edit"  routerLink="/profile/team">Editar</a>
+            </div>
+            
+
+            @if (team.isLoading()) {
+            <p class="team-summary__message" role="status">Cargando estadísticas…</p>
+            } @else if (team.error()) {
+            <p class="team-summary__message team-summary__message--error" role="alert">
+                No pudimos cargar tu equipo.
+                <button class="team-summary__retry" type="button" (click)="team.reload()">
+                    Reintentar
+                </button>
+            </p>
+            } @else {
+            <ul class="team-summary__grid">
+                @for (p of team.value() ?? []; track p.id) {
+                <li>
+                    <app-stat-card [pokemon]="p" />
+                </li>
+                } @empty {
+                <li class="team-summary__message">
+                    Aún no has elegido tu equipo.
+                    <a routerLink="/profile/team">Elegir Pokémon</a>
+                </li>
+                }
+            </ul>
+            }
+        </section>
+    </div>
+</main>

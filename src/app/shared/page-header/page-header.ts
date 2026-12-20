@@ -1,4 +1,3 @@
-// shared/page-header/page-header.ts
 import { Component, inject, input } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
@@ -11,6 +10,7 @@ import { Router } from '@angular/router';
 export class PageHeader {
   private location = inject(Location);
   private router = inject(Router);
+  showBack = input(true);
 
   title = input.required<string>();
   subtitle = input('');
