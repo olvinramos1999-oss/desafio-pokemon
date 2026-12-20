@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 392px;
+}
+
+.profile-summary__name {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.profile-summary__avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(160px, 50vw, 200px);
+  aspect-ratio: 1;
+  border: 12px solid #fff;
+  border-radius: 50%;
+  background: #e6edf4;
+  overflow: hidden;
+}
+
+.profile-summary__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-summary__person {
+  width: 45%;
+  color: #9bb5cf;
+}
+
+.profile-summary__details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  width: 100%;
+  margin: 0;
+  color: #444;
+  font-size: 18px;
+}
+
+.profile-summary__term {
+  font-weight: 700;
+}
+
+.profile-summary__value {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

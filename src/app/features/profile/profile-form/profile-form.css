@@ -1,0 +1,71 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 392px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.profile-form__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-form__title {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: clamp(22px, 4vw, 26px);
+  font-weight: 400;
+}
+
+.profile-form__subtitle {
+  margin: 0;
+  color: var(--text-muted-color);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.profile-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-form__submit {
+  align-self: stretch;         
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 56px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary-color);
+  color: #fff;
+  font: 600 15px 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.profile-form__submit:hover:not(:disabled) {
+  background: #0f4766;
+}
+
+.profile-form__submit:disabled {
+  background: #e6e6e6;
+  color: #888;
+  cursor: not-allowed;
+}
+
+@media (min-width: 900px) {
+  :host {
+    max-width: 280px;
+  }
+
+  .profile-form__submit {
+    align-self: center;        
+  }
+}

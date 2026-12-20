@@ -1,0 +1,46 @@
+<div class="chips-field"
+     [class.chips-field--active]="open() || values().length"
+     (click)="input.focus()">
+
+  <ul class="chips-field__list">
+    @for (item of values(); track item) {
+      <li class="chip">
+        {{ item }}
+        <button class="chip__remove" type="button"
+                [attr.aria-label]="'Quitar ' + item"
+                (click)="remove(item); $event.stopPropagation()">×</button>
+      </li>
+    }
+
+    <li class="chips-field__input-item">
+      <input #input class="chips-field__input"
+             [id]="id"
+             role="combobox"
+             aria-autocomplete="list"
+             [attr.aria-expanded]="open()"
+             [attr.aria-controls]="id + '-menu'"
+             [value]="query()"
+             (input)="query.set(input.value); open.set(true)"
+             (focus)="open.set(true)"
+             (blur)="onBlur()"
+             (keydown)="onKeydown($event)" />
+    </li>
+  </ul>
+
+  <label class="chips-field__label" [for]="id">{{ label() }}</label>
+
+  @if (open() && (filtered().length || canAddCustom())) {
+    <ul class="chips-field__menu" role="listbox" [id]="id + '-menu'">
+      @for (opt of filtered(); track opt) {
+        <li class="chips-field__option" role="option"
+            (mousedown)="$event.preventDefault(); add(opt)">{{ opt }}</li>
+      }
+      @if (canAddCustom()) {
+        <li class="chips-field__option chips-field__option--custom" role="option"
+            (mousedown)="$event.preventDefault(); add(query())">
+          Agregar “{{ query().trim() }}”
+        </li>
+      }
+    </ul>
+  }
+</div>

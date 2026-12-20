@@ -1,0 +1,45 @@
+<app-card>
+    <h2 class="profile-image__title">Imágen perfil</h2>
+    <div class="profile-image__avatar">
+        @if (preview()) {
+        <img class="profile-image__photo" [src]="preview()" alt="Foto de perfil" />
+        } @else {
+        <svg class="profile-image__person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+        }
+    </div>
+    @if (fileName()) {
+    <div class="profile-image__file">
+  <span class="profile-image__file-name" [title]="fileName()">
+    <span class="profile-image__file-base">{{ fileBase() }}</span>
+    <span class="profile-image__file-end">{{ fileEnd() }}</span>
+  </span>
+
+  <button class="profile-image__delete" type="button"
+          aria-label="Eliminar imagen" (click)="remove()">
+    <svg class="profile-image__icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 7h16" />
+      <path d="M9 7V4h6v3" />
+      <path d="M6 7l1 13h10l1-13" />
+      <path d="M10 11v6M14 11v6" />
+    </svg>
+  </button>
+</div>
+    } @else {
+    <label class="profile-image__file profile-image__file--upload">
+        <span class="profile-image__file-name">Adjunta una foto</span>
+        <svg class="profile-image__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9" />
+            <path d="M12 12v8" />
+            <path d="M8.5 15.5 12 12l3.5 3.5" />
+        </svg>
+        <input class="visually-hidden" type="file" accept="image/*" (change)="onFileSelected($event)" />
+    </label>
+    }
+</app-card>
