@@ -1,0 +1,57 @@
+<div class="team-selection">
+    <app-page-header title="¡Ya casi términamos!" subtitle="Revisa la información, y completa lo solicitado." />
+    <div class="team-selection__content">
+        <app-profile-summary />
+        <section class="team-selection__picker" aria-labelledby="team-title">
+            <div class="team-selection__intro">
+                <h2 id="team-title" class="team-selection__title">Pokémon</h2>
+                <p class="team-selection__subtitle">
+                    Selecciona 3 Pokémon para que sean parte de tu equipo
+                </p>
+            </div>
+
+            <label class="search">
+                <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-4-4" />
+                </svg>
+                <input #searchInput class="search__input" type="search" placeholder="Buscar por índice, nombre..."
+                    aria-label="Buscar Pokémon" [value]="search()" (input)="search.set(searchInput.value)" />
+            </label>
+
+            @switch (status()) {
+            @case ('loading') {
+            <p class="team-selection__message">Cargando Pokémon…</p>
+            }
+            @case ('error') {
+            <p class="team-selection__message team-selection__message--error">
+                No pudimos cargar los Pokémon. Intenta de nuevo más tarde.
+            </p>
+            }
+            @default {
+            <ul class="pokemon-grid">
+                @for (p of filtered(); track p.id) {
+                <li>
+                    <app-pokemon-card [pokemon]="p" [selected]="isSelected(p.id)"
+                        [disabled]="isFull() && !isSelected(p.id)" (toggle)="toggle(p.id)" />
+                </li>
+                } @empty {
+                <li class="pokemon-grid__empty">No se encontró ningún Pokémon</li>
+                }
+            </ul>
+            }
+            }
+
+            <button class="team-selection__save" type="button" [disabled]="!isFull()" (click)="save()">
+                Guardar
+            </button>
+
+            @if (saved()) {
+            <p class="team-selection__message team-selection__message--success" role="status">
+                ¡Tu equipo fue guardado!
+            </p>
+            }
+        </section>
+    </div>
+</div>

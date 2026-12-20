@@ -1,0 +1,10 @@
+<div class="field"
+     [class.field--floating]="type() === 'date'"
+     [class.field--error]="control().invalid && control().touched">
+  <input class="field__input"
+         [id]="id"
+         [type]="type()"
+         [formControl]="control()"
+         placeholder=" " />
+  <label class="field__label" [for]="id">{{ label() }}</label>
+</div>

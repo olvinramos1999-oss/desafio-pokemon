@@ -1,0 +1,21 @@
+<form class="profile-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="profile-form__intro">
+    <h2 class="profile-form__title">Tu información</h2>
+    <p class="profile-form__subtitle">
+      Completa la siguiente información para completar tu perfil
+    </p>
+  </div>
+
+  <div class="profile-form__fields">
+    <app-text-field label="Nombre*" [control]="form.controls.name" />
+   <app-chips-field label="Pasatiempo favorito"
+                 [control]="form.controls.hobby"
+                 [options]="hobbyOptions" />
+    <app-text-field label="Cumpleaños*" type="date" [control]="form.controls.birthday" />
+    <app-text-field label="DUI*" [control]="form.controls.document" />
+  </div>
+
+  <button class="profile-form__submit" type="submit" [disabled]="form.invalid">
+    Continuar
+  </button>
+</form>
