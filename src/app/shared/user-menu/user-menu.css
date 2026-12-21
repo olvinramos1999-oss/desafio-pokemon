@@ -56,5 +56,5 @@
 .user-menu__item:hover { background: #fdecec; }
 
 @media (max-width: 400px) {
-  .user-menu__name { display: none; }   /* on very small phones, avatar only */
+  .user-menu__name { display: none; }   
 }
