@@ -1,0 +1,25 @@
+<form class="profile-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="profile-form__intro">
+    <h2 class="profile-form__title">Tu información</h2>
+    <p class="profile-form__subtitle">
+      Completa la siguiente información para completar tu perfil
+    </p>
+  </div>
+
+  <div class="profile-form__fields">
+    <app-text-field label="Nombre*" [control]="form.controls.name" />
+    <app-chips-field label="Pasatiempo favorito" [control]="form.controls.hobby" [options]="hobbyOptions" />
+    <app-text-field label="Cumpleaños*" type="date" [control]="form.controls.birthday" />
+    <app-text-field [label]="documentLabel()" [control]="form.controls.document" />
+    @if (form.controls.birthday.hasError('futureDate')) {
+    <p class="profile-form__error">La fecha no puede ser futura.</p>
+    }
+    @if (form.controls.document.touched && form.controls.document.hasError('pattern')) {
+    <p class="profile-form__error">Formato de DUI: 01234567-8</p>
+    }
+  </div>
+
+  <button class="profile-form__submit" type="submit" [disabled]="form.invalid">
+    Continuar
+  </button>
+</form>

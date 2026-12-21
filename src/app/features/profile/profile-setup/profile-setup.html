@@ -1,0 +1,9 @@
+<main class="profile-setup">
+ <app-page-header
+    title="¡Hola! Configuremos tu perfil"
+    subtitle="Queremos conocerte mejor." />
+  <div class="profile-setup__content">
+    <app-profile-image />
+    <app-profile-form (submitted)="onSubmit($event)"/>
+  </div>
+</main>

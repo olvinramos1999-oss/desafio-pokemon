@@ -1,0 +1,12 @@
+<button class="pokemon-card" type="button"
+        [class.pokemon-card--selected]="selected()"
+        [attr.aria-pressed]="selected()"
+        [disabled]="disabled()"
+        (click)="toggle.emit()">
+  <img class="pokemon-card__image" [src]="pokemon().image" alt=""
+       width="96" height="96" loading="lazy" />
+  <span class="pokemon-card__label">
+    <span>{{ number() }}</span>
+    <span class="pokemon-card__name">{{ pokemon().name | titlecase }}</span>
+  </span>
+</button>

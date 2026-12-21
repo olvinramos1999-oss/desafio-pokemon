@@ -1,0 +1,24 @@
+.profile-setup {
+  width: min(100% - 48px, 1300px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.profile-setup__content {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;     
+  justify-items: center;
+  gap: 48px;
+}
+
+
+@media (min-width: 900px) {
+  .profile-setup__content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .profile-image { justify-self: center; }
+  .profile-form  { justify-self: start; } 
+}
