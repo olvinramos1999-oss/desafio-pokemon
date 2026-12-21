@@ -15,7 +15,7 @@
     <p class="profile-form__error">La fecha no puede ser futura.</p>
     }
     @if (form.controls.document.touched && form.controls.document.hasError('pattern')) {
-    <p class="profile-form__error">Formato de DUI: 01234567-8</p>
+    <p class="profile-form__error">{{ patternError() }}</p>
     }
   </div>
 

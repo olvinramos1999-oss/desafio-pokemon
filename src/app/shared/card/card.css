@@ -1,9 +1,10 @@
 :host {
+  width: 100%;
+  max-width: 392px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 32px;
-  width: 392px;
   padding: clamp(32px, 8vw, 48px) clamp(16px, 6vw, 29px);
   border-radius: 40px;
   background: #FFC600;

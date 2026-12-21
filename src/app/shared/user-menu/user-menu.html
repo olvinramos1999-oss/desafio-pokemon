@@ -1,0 +1,23 @@
+@if (store.hasProfile()) {
+  <div class="user-menu">
+    <button class="user-menu__trigger" type="button"
+            aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="toggle()">
+      <span class="user-menu__name">{{ firstName() }}</span>
+      <svg class="user-menu__chevron" [class.user-menu__chevron--open]="open()"
+           viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+
+    @if (open()) {
+      <ul class="user-menu__list" role="menu">
+        <li role="none">
+          <button class="user-menu__item" type="button" role="menuitem" (click)="reset()">
+            Reiniciar perfil
+          </button>
+        </li>
+      </ul>
+    }
+  </div>
+}

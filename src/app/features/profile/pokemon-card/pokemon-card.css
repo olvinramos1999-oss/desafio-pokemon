@@ -42,6 +42,7 @@
     font-weight: 800;
     margin-top: 50px;
     white-space: nowrap;
+    max-width: calc(100% - 16px);
 }
 
 .pokemon-card__name {
