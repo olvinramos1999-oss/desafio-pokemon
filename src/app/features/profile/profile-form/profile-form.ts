@@ -1,12 +1,13 @@
-import { Component, effect, inject, output, computed } from '@angular/core';
+import { Component, effect, inject, output, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TextField } from '../../../shared/text-field/text-field';
 import { ChipsField } from '../../../shared/chip-field/chips-field';
 import { ProfileStore } from '../../../core/services/profile.store';
 import { calculateAge, ADULT_AGE } from '../../../core/utils/age';
-import { DUI_PATTERN, notFutureDate } from '../../../core/validators/profile.validators';
+import { DNI_PATTERN, DUI_PATTERN, notFutureDate } from '../../../core/validators/profile.validators';
 import { ProfileData } from '../../../core/models/profile.module';
+import { audit } from 'rxjs';
 
 @Component({
   selector: 'app-profile-form',
@@ -17,6 +18,8 @@ import { ProfileData } from '../../../core/models/profile.module';
 export class ProfileForm {
   private store = inject(ProfileStore);
   private fb = inject(NonNullableFormBuilder);
+
+  patternError = signal<string>('');
 
   submitted = output<ProfileData>();
 
@@ -46,11 +49,15 @@ export class ProfileForm {
     let previous: boolean | null = null;
 
     effect(() => {
-      const adult = this.isAdult();
+      const adult = this.isAdult(); 
       const doc = this.form.controls.document;
 
+     this.patternError.set(
+      adult ? 'Formato de DUI: 01234567-8' : 'Formato de DNI: 0703199904681'
+    );
+      
       doc.setValidators(
-        adult ? [Validators.required, Validators.pattern(DUI_PATTERN)] : [Validators.required]
+        adult ? [Validators.required, Validators.pattern(DUI_PATTERN)] : [Validators.required, Validators.pattern(DNI_PATTERN)]
       );
 
       if (previous !== null && previous !== adult) {

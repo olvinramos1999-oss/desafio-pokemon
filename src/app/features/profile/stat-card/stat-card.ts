@@ -11,7 +11,7 @@ import { PokemonDetail, PokemonStats } from '../../../core/models/pokemon.model'
 export class PokemonStatCard {
   pokemon = input.required<PokemonDetail>();
 
-  readonly maxStat = 255;
+ readonly maxStat = 160;
 
   readonly statRows: { key: keyof PokemonStats; label: string }[] = [
     { key: 'hp', label: 'HP' },

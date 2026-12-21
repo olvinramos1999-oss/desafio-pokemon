@@ -1,3 +1,9 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 392px;
+}
+
 .profile-image__container {
     display: flex;
     justify-content: space-between;
