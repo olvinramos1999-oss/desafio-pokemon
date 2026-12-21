@@ -15,13 +15,11 @@
       <div class="stat-card__row">
         <dt class="stat-card__stat-label">{{ row.label }}</dt>
         <dd class="stat-card__stat-value">
-          <progress class="stat-bar"
-                    [value]="pokemon().stats[row.key]"
-                    [max]="maxStat"
-                    [attr.aria-label]="row.label">
-            {{ pokemon().stats[row.key] }}
-          </progress>
-        </dd>
+  <progress class="stat-bar"
+            [max]="maxStat"
+            [value]="pokemon().stats[row.key]"
+            [attr.aria-label]="row.label + ': ' + pokemon().stats[row.key]"></progress>
+</dd>
       </div>
     }
   </dl>

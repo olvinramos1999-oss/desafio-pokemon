@@ -1,10 +1,11 @@
 :host {
   display: block;
+  container-type: inline-size;      
 }
 
 .stat-card {
   display: grid;
- grid-template-columns: 180px minmax(0, 1fr);;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
   box-sizing: border-box;
   width: 100%;
   align-items: center;
@@ -13,6 +14,8 @@
   border-radius: 20px;
   background: #f2f2f2;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+  flex: 1;
+  min-width: 0;
 }
 
 .stat-card__identity {
@@ -59,7 +62,7 @@
 
 .stat-card__stats {
   display: grid;
-  grid-template-columns: auto minmax(80px, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 12px 24px;
   margin: 0;
 }
@@ -76,7 +79,9 @@
 }
 
 .stat-card__stat-value {
-  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
 }
 
@@ -111,19 +116,13 @@
   background: #72d572;
 }
 
-@media (max-width: 600px) {
+@container (max-width: 520px) {
   .stat-card {
     grid-template-columns: 1fr;
     padding: 20px;
   }
-
   .stat-card__identity,
-  .stat-card__name {
-    align-items: center;
-    text-align: center;
-  }
-
-  .stat-card__types {
-    justify-content: center;
-  }
+  .stat-card__name { align-items: center; text-align: center; }
+  .stat-card__types { justify-content: center; }
+  .stat-card__stat-label { white-space: normal; } 
 }
